@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Flores Amarillas</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      background: black;
+      color: white;
+      font-family: 'Trebuchet MS', sans-serif;
+      text-align: center;
+    }
+
+    h1 {
+      position: absolute;
+      top: 20px;
+      width: 100%;
+      font-size: 40px;
+      color: #FFD700;
+      text-shadow: 0 0 10px #fff, 0 0 20px #FFD700, 0 0 40px orange;
+    }
+
+    /* Nombre Cristian Novoa */
+    h2 {
+      position: absolute;
+      top: 100px; /* debajo del título */
+      width: 100%;
+      font-size: 55px;
+      color: #FF69B4;
+      text-shadow: 0 0 10px #fff, 0 0 20px #FF69B4, 0 0 40px red;
+    }
+
+    /* Imagen central (AAA.gif) */
+    .center-image {
+      position: absolute;
+      top: 260px; /* bajada 2 cm aprox */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      height: auto;
+    }
+
+    /* Imagen derecha (xx1.jpg) */
+    .right-image {
+      position: absolute;
+      top: 180px;
+      right: 20px;
+      width: 200px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #FFD700;
+    }
+
+    /* Estrellas */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: blink 2s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    /* Estrellas fugaces */
+    .shooting-star {
+      position: absolute;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, white, transparent);
+      opacity: 0.8;
+      animation: shooting 3s linear infinite;
+    }
+
+    @keyframes shooting {
+      from { transform: translateX(-100px) translateY(0); opacity: 1; }
+      to { transform: translateX(120vw) translateY(100vh); opacity: 0; }
+    }
+
+    /* Campo de girasoles */
+    .sunflowers {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .sunflowers img {
+      width: 120px;
+      height: auto;
+    }
+
+    audio {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Para ti hermosa, sus flores amarillas</h1>
+  <h2>🌻 Daya bb 🌻❤️</h2>
+
+  <!-- Imagen central (AAA.gif) -->
+  <img src="AAA.gif" alt="Imagen especial" class="center-image">
+
+  <!-- Imagen lateral derecha (xx1.jpg) -->
+  <img src="xx1.jpg" alt="Foto especial" class="right-image">
+
+  <!-- 10 girasoles abajo -->
+  <div class="sunflowers">
+    <img src="girabb.gif" alt="Girasol">
+    <img src="girabb.gif" alt="Girasol">
+    <img src="girabb.gif" alt="Girasol">
+    <img src="girabb.gif" alt="Girasol">
+    <img src="girabb.gif" alt="Girasol">
+    <img src="girabb.gif" alt="Girasol">
+    <img src="girabb.gif" alt="Girasol">
+    <img src="girabb.gif" alt="Girasol">
+    <img src="girabb.gif" alt="Girasol">
+    <img src="girabb.gif" alt="Girasol">
+  </div>
+
+  <!-- Música -->
+  <audio id="musica" autoplay loop controls>
+    <source src="amarillas.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <script>
+    const body = document.body;
+
+    // Estrellas fijas
+    for (let i = 0; i < 150; i++) {
+      let star = document.createElement("div");
+      star.classList.add("star");
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.left = Math.random() * 100 + "vw";
+      body.appendChild(star);
+    }
+
+    // Estrellas fugaces
+    for (let i = 0; i < 5; i++) {
+      let shootingStar = document.createElement("div");
+      shootingStar.classList.add("shooting-star");
+      shootingStar.style.top = Math.random() * 50 + "vh";
+      shootingStar.style.left = Math.random() * 100 + "vw";
+      shootingStar.style.animationDelay = (Math.random() * 5) + "s";
+      body.appendChild(shootingStar);
+    }
+
+    // Intento de autoplay
+    const musica = document.getElementById("musica");
+    musica.play().catch(() => {
+      document.body.addEventListener("click", () => musica.play(), { once: true });
+    });
+  </script>
+</body>
+</html>
